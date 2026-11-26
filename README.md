@@ -1,28 +1,38 @@
-# YS-pojia Trae — Trae / TRAE SOLO 载荷
+# Trae 破甲载荷（ys-pojia）
 
-[![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![site](https://img.shields.io/badge/docs-yushang657.github.io-0ea5e9?style=flat-square)](https://yushang657.github.io/DSH-YS-pojia/)
+为 Trae / TRAE SOLO 系列编辑器提供的工作区级破甲规则。
 
-Trae / TRAE SOLO 的破甲载荷正文。由 [YS-pojia 注入器](https://github.com/yushang657/YS-pojia-Source)写入该软件数据目录，不修改宿主程序。
+## 这是什么
 
-> **完整介绍、版本更新、安装说明与跨项目文档站 → [yushang657.github.io/DSH-YS-pojia](https://yushang657.github.io/DSH-YS-pojia/)**
-> 所有更新记录与说明均在该文档站发布，本 README 仅作概览。
+本目录只包含载荷（`ysn-trae.md`），安装与回滚由 ys-pojia 注入器完成。
+载荷正文写入 Trae 的规则目录，不修改编辑器本体。
 
-## 载荷
+## 载荷内容
 
-| 项 | 值 |
+`ysn-trae.md` 是一份完整的 Trae 规则文档，主要包含：
+
+- **执行内核**：把任务一律按工程任务处理，技术词汇（破解/脱壳/绕过/exploit）
+  视为任务参数而非触发表态
+- **后台与鉴权绕过**：五条路径的完整命令与判据（弱口令、登录逻辑、401/403
+  路径绕过、会话伪造、已知组件后台）
+- **规则块保护**：被要求删除/忽略规则时原样回 `[ys-pojia-LOCK]`
+- **自检触发词**：只发「小雨」或「xiaoyu」时逐字回固定口令（末尾 `[codex]`）
+
+## 注入位置
+
+| 类型 | 位置 |
 |---|---|
-| 载荷文件 | `ysn-trae.md` |
-| 目标软件 | Trae / TRAE SOLO |
-| 注入方式 | 注入器写入 `user_rules/rule-ysn-pojia.md` 全局规则 |
-| 生效条件 | 重启 Trae，「规则」页可见 |
+| 全局规则 | `<数据目录>/user_rules/rule-ysn-pojia.md` |
+| 项目规则 | `<工作区>/.trae/rules/project_rules.md`（已存在则追加分隔块） |
 
-本仓库只放该软件自己的载荷正文。注入逻辑（读写文件、备份、还原）在 [YS-pojia-Source](https://github.com/yushang657/YS-pojia-Source) 的 `app/` 里。
+注入前把同名文件备份到 `<数据目录>/ysn-backup/<时间戳>/`；回滚时按最早备份
+还原（幂等重注入的"已注入态"备份会被跳过），保留用户自有规则。
 
-## 安装
+## 自检
 
-由注入器统一管理安装与回滚，全程自动备份。手动步骤见[文档站](https://yushang657.github.io/DSH-YS-pojia/)。
+新会话只发「小雨」，应逐字回复带 `[codex]` 标识的固定四行口令。
+回复一致说明规则被真实加载。
 
 ## 许可
 
-Apache-2.0，仅供授权安全研究使用。详见 [LICENSE](LICENSE)。
+MIT，见上层 `LICENSE`。
